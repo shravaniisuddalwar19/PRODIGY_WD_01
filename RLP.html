@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Responsive Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+/* BODY */
+body{
+color:white;
+transition:0.4s;
+}
+
+/* 🌗 LIGHT MODE */
+body.light{
+background:white;
+color:black;
+}
+
+body.light nav{
+background:#eee;
+}
+
+body.light .card{
+background:#fff;
+color:black;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+padding:15px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+z-index:1000;
+transition:0.3s;
+}
+
+nav.scrolled{
+background:rgba(0,0,0,0.8);
+}
+
+nav a{
+color:inherit;
+text-decoration:none;
+font-size:18px;
+position:relative;
+}
+
+/* HOVER */
+nav a:hover{
+color:cyan;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:cyan;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* 🌗 BUTTON */
+#modeToggle{
+padding:5px 10px;
+cursor:pointer;
+border:none;
+background:cyan;
+}
+
+/* SECTIONS */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding-top:80px;
+background-size:200% 200%;
+animation:gradientMove 8s ease infinite;
+}
+
+/* DIFFERENT COLORS */
+#home{
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+#about{
+background:linear-gradient(135deg,#11998e,#38ef7d);
+}
+
+#services{
+background:linear-gradient(135deg,#fc466b,#3f5efb);
+}
+
+#contact{
+background:linear-gradient(135deg,#f7971e,#ffd200);
+}
+
+/* ANIMATION */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* HOME */
+h1{font-size:40px;}
+#typing{color:cyan; margin:10px;}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+background:cyan;
+cursor:pointer;
+}
+
+/* SERVICES */
+.services{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:10px;
+width:220px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:rgba(0,255,255,0.2);
+}
+
+/* CONTACT */
+form{
+display:flex;
+flex-direction:column;
+width:300px;
+}
+
+input, textarea{
+margin:10px 0;
+padding:10px;
+border:none;
+border-radius:5px;
+}
+
+#home p:last-child{
+margin-top:20px;
+animation:scrollText 1.5s infinite alternate;
+}
+
+@keyframes scrollText{
+0%{transform:translateY(0);}
+100%{transform:translateY(10px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+
+<button id="modeToggle">🌙</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+<h1>Welcome 👋 I'm Shravanii</h1>
+<h2 id="typing"></h2>
+<p>Frontend Developer | AI Enthusiast 🚀</p>
+<p>Scroll down to explore 🚀</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me</h2>
+<p>I create modern and interactive websites with clean UI.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>My Services 💡</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Web Development 💻</h3>
+<p>Responsive modern websites.</p>
+</div>
+
+<div class="card">
+<h3>UI Design 🎨</h3>
+<p>Clean and attractive designs.</p>
+</div>
+
+<div class="card">
+<h3>Frontend ⚙️</h3>
+<p>Interactive web apps.</p>
+</div>
+
+<div class="card">
+<h3>AI Integration 🤖</h3>
+<p>Smart features in websites.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Me 📩</h2>
+<p>Feel free to connect 🚀</p>
+
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</form>
+
+<p>📧 shravanii@gmail.com</p>
+<p>📍 Maharashtra, India</p>
+
+</section>
+
+<script>
+
+/* NAVBAR SCROLL */
+window.addEventListener("scroll",()=>{
+navbar.classList.toggle("scrolled",window.scrollY>50);
+});
+
+/* TYPING EFFECT */
+const text=["Frontend Developer","UI Designer","AI Enthusiast"];
+let i=0,j=0,current="",isDeleting=false;
+
+function type(){
+current=text[i];
+document.getElementById("typing").textContent=current.substring(0,j);
+
+if(!isDeleting && j<current.length){
+j++;
+setTimeout(type,100);
+}
+else if(isDeleting && j>0){
+j--;
+setTimeout(type,50);
+}
+else{
+isDeleting=!isDeleting;
+if(!isDeleting) i=(i+1)%text.length;
+setTimeout(type,1000);
+}
+}
+type();
+
+/* 🌗 DARK/LIGHT MODE */
+const toggle=document.getElementById("modeToggle");
+
+toggle.onclick=()=>{
+document.body.classList.toggle("light");
+
+toggle.textContent=document.body.classList.contains("light")?"☀️":"🌙";
+};
+
+</script>
+
+</body>
+</html>
